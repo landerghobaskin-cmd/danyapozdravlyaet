@@ -1,0 +1,53 @@
+local TweenService = game:GetService("TweenService")
+local CustomColor = {BrickColor.Red(), BrickColor.Yellow(), BrickColor.Green(), BrickColor.Blue()}
+local player = game.Players.LocalPlayer
+
+local screengui = Instance.new("ScreenGui")
+screengui.Parent = player.PlayerGui
+screengui.IgnoreGuiInset = true
+screengui.ResetOnSpawn = false
+screengui.Name = "vosimoemarta"
+local textlabel = Instance.new("TextLabel")
+textlabel.Parent = screengui
+textlabel.BackgroundTransparency = 1
+textlabel.Text = "С 8 марта, Мирра! 🌹️"
+textlabel.TextColor3 = Color3.new(1, 1, 1)
+textlabel.TextStrokeTransparency = 0
+textlabel.TextStrokeColor3 = Color3.new(0, 0, 0)
+textlabel.Font = Enum.Font.SourceSansBold
+textlabel.TextScaled = true
+textlabel.AnchorPoint = Vector2.new(0.5, 0.5)
+textlabel.Position = UDim2.new(0.5, 0, 0.5, 0)
+textlabel.Size = UDim2.new(0, 200, 0, 50)
+textlabel.ZIndex = 10
+textlabel.Visible = true
+textlabel.RichText = true
+	
+for i = 1, 50, 1 do
+	local particle = Instance.new("Frame")
+	particle.Size = UDim2.fromOffset(20,20)
+	local XPos = math.random(0,100)/100
+	particle.Position = UDim2.fromScale(XPos, -.2)
+	particle.BorderSizePixel = 0
+	particle.BackgroundColor3 = CustomColor[math.random(1, #CustomColor)].Color
+	particle.Rotation = math.random(0,90)
+	particle.Parent = screengui
+
+	local tweenInfo = TweenInfo.new(
+		2,
+		Enum.EasingStyle.Linear,
+		Enum.EasingDirection.Out,
+		0,
+		false,
+		0
+	)
+
+	local tween = TweenService:Create(particle, tweenInfo, {Position = UDim2.fromScale(XPos - math.random(-10,10)/100, 1), Rotation = math.random(-500,500)})
+	tween:Play()
+	tween.Completed:Connect(function(PlaybackState)
+		particle:Destroy()
+	end)
+		task.wait(.01)
+end
+wait(5)
+textlabel.Visible = false
